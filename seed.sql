@@ -11,3 +11,22 @@ VALUES
     ('DOC 2', 'Justice', 'DOC', 6),
     ('DOC 3', 'Imagination', 'DOC', 6),
     ('DOC 1', 'Diversity', 'DOC', 4);
+
+INSERT INTO students (name, year)
+VALUES
+    ('Arjun', 1),
+    ('Alex', 2),
+    ('Sam', 1),
+    ('Jordan', 3),
+    ('Taylor', 4);
+
+INSERT INTO enrollments (student_id, course_id)
+VALUES
+    ((SELECT id FROM students WHERE name = 'Arjun'), (SELECT id FROM courses WHERE code = 'MATH 109')),
+    ((SELECT id FROM students WHERE name = 'Arjun'), (SELECT id FROM courses WHERE code = 'MATH 180A')),
+    ((SELECT id FROM students WHERE name = 'Arjun'), (SELECT id FROM courses WHERE code = 'COGS 108')),
+    ((SELECT id FROM students WHERE name = 'Alex'), (SELECT id FROM courses WHERE code = 'MATH 180A')),
+    ((SELECT id FROM students WHERE name = 'Alex'), (SELECT id FROM courses WHERE code = 'COGS 118A')),
+    ((SELECT id FROM students WHERE name = 'Sam'), (SELECT id FROM courses WHERE code = 'MATH 109')),
+    ((SELECT id FROM students WHERE name = 'Sam'), (SELECT id FROM courses WHERE code = 'DOC 2')),
+    ((SELECT id FROM students WHERE name = 'Jordan'), (SELECT id FROM courses WHERE code = 'CSE 12'));
